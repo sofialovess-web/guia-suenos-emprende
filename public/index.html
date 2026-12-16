@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guía para publicar Sueños Emprende</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141012;--card:#1d171a;--line:rgba(244,169,184,.28);--pink:#F4A9B8;--pink2:#E9788F;--text:#F6EFF1;--mute:rgba(246,239,241,.7);--ok:#9fd8b5;
+--display:'Italiana',Georgia,serif;--body:'Jost','Helvetica Neue',Arial,sans-serif}
+/* Idea: guía en 3 pasos, columna angosta centrada, tarjetas con esquinas rectas, un solo acento rosa. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:44px 20px 70px}
+header{text-align:center}
+.brand{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,9vw,48px);line-height:1.1;margin:16px 0 14px;text-wrap:balance}
+.intro{max-width:46ch;margin:0 auto;color:var(--mute)}
+.prog{margin:30px auto 0;max-width:420px}
+.bar{height:4px;background:rgba(246,239,241,.14)}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .35s}
+.prog p{margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center}
+.step{background:var(--card);border:1px solid var(--line);margin-top:22px;padding:28px 22px 26px}
+.step.done{border-color:rgba(159,216,181,.5)}
+.head{display:flex;align-items:center;gap:14px}
+.num{flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--pink);color:var(--pink);font-family:var(--display);font-size:24px;line-height:1}
+.done .num{background:var(--ok);border-color:var(--ok);color:#12201a}
+h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.15}
+.step p.sub{margin-top:14px;color:var(--mute)}
+ol{margin:16px 0 0 0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:9px 0 9px 36px}
+ol li::before{content:counter(s);position:absolute;left:0;top:11px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--pink);border:1px solid var(--line)}
+b{font-weight:500;color:var(--text)}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;margin-top:22px;padding:0 22px;font:500 13px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#1a0f13;background:var(--pink);border:1px solid var(--pink);border-radius:0;cursor:pointer;width:100%}
+.btn:hover{background:var(--pink2);border-color:var(--pink2)}
+.btn.line{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.line:hover{background:rgba(244,169,184,.12)}
+.tip{margin-top:18px;padding:14px 16px;border-left:2px solid var(--pink);background:rgba(244,169,184,.07);font-size:15px;color:var(--mute)}
+.chk{display:flex;align-items:center;gap:12px;margin-top:20px;cursor:pointer;font-size:15px;user-select:none}
+.chk input{appearance:none;width:26px;height:26px;border:1px solid var(--pink);background:transparent;border-radius:0;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.chk input:checked{background:var(--ok);border-color:var(--ok)}
+.chk input:checked::after{content:"";width:6px;height:12px;border:solid #12201a;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.fin{text-align:center;margin-top:34px;padding:30px 20px;border:1px solid var(--line)}
+.fin h2{margin-bottom:8px}
+.fin p{color:var(--mute);max-width:40ch;margin:0 auto}
+footer{margin-top:34px;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,239,241,.45)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="brand">Lovi Studio Web</p>
+<h1>Publicá la página de Sueños Emprende</h1>
+<p class="intro">Son 3 pasos sencillos. Tocá cada botón, hacé lo que dice y marcá “Listo”. Tu página va a estar siempre a tu nombre.</p>
+<div class="prog"><div class="bar"><i id="barI"></i></div><p id="progT">0 de 3 pasos completados</p></div>
+</header>
+
+<section class="step" id="s1">
+<div class="head"><div class="num">1</div><h2>Creá tu cuenta en Cloudflare</h2></div>
+<p class="sub">Cloudflare es el servicio donde queda guardado tu sitio y tu dirección de internet. Es como abrir tu propio local en internet: la cuenta es tuya.</p>
+<a class="btn" href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Abrir Cloudflare y crear cuenta</a>
+<ol>
+<li>Escribí <b>tu mail</b> (el que más uses).</li>
+<li>Elegí una <b>contraseña</b> y guardala vos. No se la pases a nadie.</li>
+<li>Cloudflare te manda un mail para <b>confirmar tu cuenta</b>. Abrilo y tocá el botón.</li>
+<li>Si te pregunta por un plan, elegí el <b>gratuito (Free)</b>.</li>
+</ol>
+<label class="chk"><input type="checkbox" data-s="1"> Listo, ya creé mi cuenta</label>
+</section>
+
+<section class="step" id="s2">
+<div class="head"><div class="num">2</div><h2>Registrá tu dominio</h2></div>
+<p class="sub">El dominio es la dirección de tu página, por ejemplo <b>suenosemprende.com</b>. Se compra una vez por año y queda a tu nombre.</p>
+<a class="btn" href="https://dash.cloudflare.com/?to=/:account/domains/register" target="_blank" rel="noopener">Abrir registro de dominios</a>
+<ol>
+<li>Si no abre solo, entrá al menú de la izquierda a <b>Dominios</b> y tocá <b>Registrar un dominio</b>.</li>
+<li>En el buscador escribí <b>suenosemprende.com</b> y buscalo.</li>
+<li>Si está disponible, tocá <b>Comprar</b> (o “Agregar al carrito”).</li>
+<li>Completá tus datos y el pago con <b>tu tarjeta</b>. Eso lo hacés vos: nadie más necesita tus datos.</li>
+<li>Dejá activada la <b>renovación automática</b>, así no se te vence.</li>
+</ol>
+<p class="tip">Si el nombre no está disponible, avisale a Sofi antes de comprar otro.</p>
+<label class="chk"><input type="checkbox" data-s="2"> Listo, ya compré el dominio</label>
+</section>
+
+<section class="step" id="s3">
+<div class="head"><div class="num">3</div><h2>Invitá a Sofi a tu cuenta</h2></div>
+<p class="sub">Así Sofi puede conectar tu página con tu dominio, sin tener tu contraseña. Vos seguís siendo la dueña de todo.</p>
+<a class="btn" href="https://dash.cloudflare.com/?to=/:account/members" target="_blank" rel="noopener">Abrir Miembros de la cuenta</a>
+<ol>
+<li>Si no abre solo, entrá a <b>Administrar cuenta</b> y tocá <b>Miembros</b>.</li>
+<li>Tocá el botón azul <b>+ Invitar miembros</b>.</li>
+<li>Escribí el <b>mail que Sofi te pasó por WhatsApp</b>.</li>
+<li>En permisos elegí <b>Administrador</b>.</li>
+<li>Tocá <b>Enviar invitación</b>.</li>
+</ol>
+<label class="chk"><input type="checkbox" data-s="3"> Listo, ya invité a Sofi</label>
+</section>
+
+<section class="fin" id="fin" hidden>
+<h2>¡Excelente, terminaste!</h2>
+<p>Avisale a Sofi que ya está todo listo y ella se ocupa del resto.</p>
+<a class="btn" id="wa" href="https://wa.me/5491165993648?text=Hola%20Sofi%2C%20ya%20cre%C3%A9%20mi%20cuenta%20de%20Cloudflare%2C%20compr%C3%A9%20el%20dominio%20y%20te%20invit%C3%A9.%20Soy%20Juli%20de%20Sue%C3%B1os%20Emprende." target="_blank" rel="noopener">Avisarle a Sofi por WhatsApp</a>
+</section>
+<footer>Lovi Studio Web</footer>
+</div>
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('input[data-s]'));
+  var KEY='guia-suenos-emprende';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){
+      var on=b.checked; if(on)n++;
+      document.getElementById('s'+b.dataset.s).classList.toggle('done',on);
+    });
+    document.getElementById('barI').style.width=(n/3*100)+'%';
+    document.getElementById('progT').textContent=n+' de 3 pasos completados';
+    document.getElementById('fin').hidden=(n<3);
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.s];
+    b.addEventListener('change',function(){
+      var o={};boxes.forEach(function(x){o[x.dataset.s]=x.checked});
+      try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
